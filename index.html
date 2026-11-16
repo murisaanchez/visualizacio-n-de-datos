@@ -1,62 +1,46 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulso y límite · Plaza Sotomayor</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caminar o esperar · Plaza Sotomayor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav class="nv"><button id="prev" aria-label="Anterior">‹</button><span id="dots"></span><button id="next" aria-label="Siguiente">›</button></nav>
+<button class="skip" id="skip">Saltar a la visualización →</button>
 
-<header class="sec hero">
-  <p class="eb">Visualización de datos · Plaza Sotomayor, Valparaíso · Chile</p>
-  <h1>PULSO<br>Y LÍMITE</h1>
-  <p class="lead">La saturación invisible en la infraestructura de las esquinas</p>
-  <svg class="ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H190l8-4 8 4h20l10-34 12 66 10-32h14l8-10 8 10H600"/></svg>
-  <p class="hint">Desplázate ↓</p>
-</header>
+<section class="s on hero"><p class="lb">Visualización de datos · Plaza Sotomayor, Valparaíso · Chile</p>
+<h1>CAMINAR<br>O ESPERAR</h1><p class="ld">Peatones, micros y espera en tres esquinas de Plaza Sotomayor</p>
+<svg class="ecg" viewBox="0 0 600 80" preserveAspectRatio="none"><path d="M0 40H190l8-4 8 4h20l10-34 12 66 10-32h14l8-10 8 10H600"/></svg>
+<button id="beat" class="beat"><i></i><i></i><svg viewBox="0 0 60 30"><path d="M0 15h14l5-9 6 18 6-9h29"/></svg></button><span class="mk" style="right:9vw;top:19vh">toca el latido</span></section>
 
-<section class="sec">
-  <div class="txt">
-    <p class="eb">01 · La ciudad en cifras</p>
-    <p class="big">La ciudad se mide a menudo en grandes cifras, en flujos macroscópicos que cruzan las calles bajo una aparente neutralidad. Sin embargo, la fricción real de lo urbano ocurre en los detalles: en los espacios de una vereda, en la espera bajo el sol y en el instante preciso en que la infraestructura de una esquina colapsa frente al ritmo del transporte y flujo peatonal.</p>
-    <p class="big">Este proyecto no busca presentar un gráfico estadístico convencional ni dictar una solución absoluta. Su propósito es traducir el pulso intermitente de la Plaza Sotomayor en un sistema visual orgánico. A través de la programación, los registros en terreno de tres esquinas clave con paradero (E1, E3 y E4) se transforman en nodos y anillos temporales; un modelo abstracto donde cada burbuja de acumulación evidencia el momento exacto en que la esquina llega a su punto límite, saturando el espacio de espera y revelando la fragilidad de los bordes urbanos.</p>
-  </div>
+<section class="s map"><div><p class="lb">Dónde · 02 / 06</p><h2>Seis esquinas.<br>Elegimos tres.</h2><p class="ld">En todas contamos peatones, micros y vehículos. Aquí mostramos las tres donde se registró espera de micros.</p></div>
+<div class="mp"><span class="mk">toca las esquinas encendidas · <b id="c1">0 / 3</b></span>
+<div class="g"><i>COCHRANE</i><i>BLANCO</i><b class="x">E6</b><button class="pt" style="--c:var(--e3)">E3</button><b class="x">E2</b><b class="x">E5</b><button class="pt" style="--c:var(--e4)">E4</button><button class="pt" style="--c:var(--e1)">E1</button></div>
+<p class="sm">E2, E5 y E6: sin espera de micros registrada</p></div></section>
+
+<section class="s"><div class="w"><p class="lb">Qué contamos · 03 / 06</p><h2>Tres cosas. Pruébalas.</h2>
+<div class="cards">
+<div class="st" data-k="p"><p class="lb">Punto · peatones</p><h3>Una persona, un punto</h3><p>Cada punto es un peatón que cruza.</p><div class="zn"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div><button class="btn">+ 1 peatón</button></div>
+<div class="st" data-k="l"><p class="lb" style="color:var(--e1)">Latido · micros</p><h3>Una micro, un latido</h3><p>Cada micro que pasa hace latir el anillo.</p><div class="zn"><svg viewBox="0 0 350 150"><path d="M0 75H110l16-15 14 15h20l20-65 28 120 18-55h126"/></svg></div><button class="btn">Pasó una micro</button></div>
+<div class="st" data-k="b"><p class="lb" style="color:var(--e3)">Burbuja · espera</p><h3>Una persona, una burbuja</h3><p>Cada burbuja es alguien esperando la micro.</p><div class="zn"><i class="bb" style="left:12%;top:50%;--s:44px"></i><i class="bb" style="left:34%;top:22%;--s:32px"></i><i class="bb" style="left:52%;top:58%;--s:52px"></i><i class="bb" style="left:76%;top:25%;--s:36px"></i></div><button class="btn">Explotar</button></div></div>
+<p class="sm" id="c2">Probaste 0 de 3</p></div></section>
+
+<section class="s q"><div class="w"><p class="lb">La pregunta · 04 / 06</p><h2 class="big">¿Qué tensiona más las esquinas de Plaza Sotomayor: la cantidad de peatones que pasan o el ritmo del transporte público?</h2><p class="ld">Seis esquinas observadas minuto a minuto. El método completo está en <a href="about.html">About</a>.</p></div>
+<div class="fl"><span class="mk">explota 3 burbujas · <b id="c3">0 / 3</b></span><i class="bb" style="--s:96px;--c:var(--e1)"></i><i class="bb" style="--s:68px;--c:var(--e3)"></i><i class="bb" style="--s:120px;--c:var(--e4)"></i></div></section>
+
+<section class="s how"><div class="gd"><canvas id="guide" data-e="E3" data-lab="1"></canvas></div>
+<div class="w"><p class="lb">Cómo leer · 05 / 06</p>
+<ul class="kl" id="kl"><li data-l="r"><b>Anillo</b><span>Una salida a terreno (S1 a S10)</span></li><li data-l="r"><b>División</b><span>Un minuto de observación (1 a 10 min)</span></li><li data-l="b"><b>Burbuja</b><span>Una persona esperando la micro</span></li><li data-l="e"><b>Latido</b><span>Una micro que pasa</span></li><li data-l="d"><b>Punto</b><span>Una persona que cruza</span></li></ul>
+<span class="mk">pasa el cursor por cada elemento</span><button class="btn pr" id="gov">Ver la visualización</button></div></section>
+
+<section class="s viz">
+<header class="vh"><b>CAMINAR O ESPERAR</b><nav><a class="on">Visualización</a><a href="about.html">About</a></nav><div id="pais"><button class="chip on" data-p="cl">Chile</button><button class="chip" data-p="ar">Argentina</button></div></header>
+<div class="qr"><div><small class="lb">La pregunta</small><p>¿Qué tensiona más las esquinas: la cantidad de peatones o el ritmo del transporte público?</p></div><button class="btn" id="play">Reproducir los 10 minutos</button></div>
+<div class="row" id="row">
+<figure class="fig"><canvas data-e="E1"></canvas><div class="tip" hidden></div><figcaption><i style="background:var(--e1)"></i><b>E1</b> calle Blanco · 10 salidas</figcaption></figure>
+<figure class="fig"><canvas data-e="E3"></canvas><div class="tip" hidden></div><figcaption><i style="background:var(--e3)"></i><b>E3</b> calle Cochrane · 10 salidas</figcaption></figure>
+<figure class="fig"><canvas data-e="E4"></canvas><div class="tip" hidden></div><figcaption><i style="background:var(--e4)"></i><b>E4</b> calle Cochrane · 10 salidas</figcaption></figure></div>
+<div class="ar" id="ar" hidden><span class="mk">los datos de Argentina llegan pronto</span><p>Misma estructura: 10 anillos por esquina, 10 minutos por anillo y los mismos tres elementos.</p></div>
+<dl class="leg" id="leg"><div data-l="b"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10"/></svg><dt>Burbuja</dt><dd>una persona esperando</dd></div><div data-l="e"><svg viewBox="0 0 44 30"><path d="M0 18h10l5-12 7 22 5-10h17"/></svg><dt>Latido</dt><dd>una micro que pasa</dd></div><div data-l="d"><svg viewBox="0 0 30 30"><circle cx="8" cy="9" r="2.5"/><circle cx="21" cy="12" r="2.5"/><circle cx="13" cy="22" r="2.5"/></svg><dt>Punto</dt><dd>una persona que cruza</dd></div><div data-l="r"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/><path d="M15 15V3M15 15l11-6"/></svg><dt>Anillo y división</dt><dd>una salida · un minuto</dd></div></dl>
+<div class="bar" id="bar"><span class="lb">Esquina</span><button class="chip on" data-e="E1"><i style="background:var(--e1)"></i>E1</button><button class="chip on" data-e="E3"><i style="background:var(--e3)"></i>E3</button><button class="chip on" data-e="E4"><i style="background:var(--e4)"></i>E4</button><span class="lb">Capas</span><button class="chip on" data-l="b">Burbujas</button><button class="chip on" data-l="e">Latidos</button><button class="chip on" data-l="d">Peatones</button><span class="sp"></span><button class="btn" id="more">Más filtros</button><button class="lk" id="clr">Limpiar</button></div>
+<aside class="dr" id="dr"><div class="vh2"><b>Filtros</b><button class="lk" id="clr2">Limpiar todo</button></div><p class="lb">Salidas</p><div class="wr" id="sal"></div><p class="lb">Espera</p><button class="chip" id="hi">Solo minutos con 5 o más esperando</button><p class="lb">Tiempo</p><p class="sm" id="clk">Reproduce para ver el barrido de minutos</p></aside>
 </section>
-
-<section class="sec">
-  <div class="txt wide">
-    <p class="eb">02 · Cómo llegamos a estos datos</p>
-    <h2>Observamos la plaza, minuto a minuto</h2>
-    <p class="big">Entre octubre y noviembre de 2026, nuestro grupo salió a terreno a observar seis esquinas de Plaza Sotomayor. En cada salida registramos una esquina durante 10 minutos, con una fila de datos por minuto, y repetimos las salidas hasta diez veces. Todas las esquinas se registraron con las mismas planillas y definiciones, para poder compararlas.</p>
-    <div class="themes">
-      <div><span class="n">01</span><b>Peatones</b><p>Cuántas personas cruzaron una línea de conteo, en qué dirección, y cuántas se detuvieron.</p></div>
-      <div><span class="n">02</span><b>Micros</b><p>Cuántas micros pasaron, cuántas personas esperaban al final de cada minuto y cuántas subieron.</p></div>
-      <div><span class="n">03</span><b>Vehicular</b><p>Cuántos vehículos pasaron (particulares, taxis, micros y otros) y cómo cruzaron las personas la calle.</p></div>
-    </div>
-    <p class="sm">Esta visualización cruza los registros de peatones y micros de las esquinas E1, E3 y E4.</p>
-  </div>
-</section>
-
-<section class="sec viz">
-  <div class="vh"><b>PULSO Y LÍMITE</b><span>Pasa el cursor o toca las burbujas · al tocar un minuto aparecen sus datos y las fechas de cada salida</span></div>
-  <div class="row">
-    <figure class="fig" data-e="E1"><canvas aria-label="Esquina E1"></canvas><div class="tip" hidden></div><figcaption><b style="color:var(--e1)">E1</b> señalética de parada, vereda angosta</figcaption></figure>
-    <figure class="fig" data-e="E3"><canvas aria-label="Esquina E3"></canvas><div class="tip" hidden></div><figcaption><b style="color:var(--e3)">E3</b> sin paradero, aglomeración</figcaption></figure>
-    <figure class="fig" data-e="E4"><canvas aria-label="Esquina E4"></canvas><div class="tip" hidden></div><figcaption><b style="color:var(--e4)">E4</b> sin paradero, mucha aglomeración</figcaption></figure>
-  </div>
-  <dl class="leg">
-    <div><dt>Anillo</dt><dd>una salida a terreno (S1 a S10)</dd></div>
-    <div><dt>División</dt><dd>un minuto de observación (1 a 10 min)</dd></div>
-    <div><dt>Burbuja</dt><dd>una persona esperando la micro</dd></div>
-    <div><dt>Latido</dt><dd>una micro que pasa</dd></div>
-    <div><dt>Punto</dt><dd>un peatón que cruza</dd></div>
-  </dl>
-  <p class="sm foot">Las observaciones no fueron simultáneas entre esquinas ni entre temas: se muestran juntas para comparar patrones, no momentos.</p>
-</section>
-
-<script src="data.js"></script>
-<script src="script.js"></script>
-</body>
-</html>
+<script src="data.js"></script><script src="app.js"></script></body></html>
