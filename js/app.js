@@ -20,7 +20,7 @@ const CORNER_COLOR = {
   E3: PALETTE.e3,
   E4: PALETTE.e4,
   A2: PALETTE.ye,
-  A3: PALETTE.e1,
+  A3: PALETTE.az,
   A4: PALETTE.ro,
 };
 const BURST_COLORS = [
@@ -452,7 +452,7 @@ function drawWalking(figure, t, unit) {
   const strength = clamp01(figure.level - 5) * layerAlpha("d") * state.layers.d;
   if (strength <= 0.01) return;
 
-  const radius = Math.max(0.0034, 1.05 * unit);
+  const radius = Math.max(0.0026, 0.78 * unit);
   ctx.fillStyle = PALETTE.tz;
   [1, 0].forEach((matches) => {
     ctx.beginPath();
@@ -466,7 +466,7 @@ function drawWalking(figure, t, unit) {
       ctx.moveTo(x + radius, y);
       ctx.arc(x, y, radius, 0, TAU);
     });
-    ctx.globalAlpha = figure.alpha * (matches ? 0.62 : 0.08) * strength;
+    ctx.globalAlpha = figure.alpha * (matches ? 0.55 : 0.08) * strength;
     ctx.fill();
   });
 }
@@ -475,8 +475,8 @@ function drawWaiting(figure, color, now, t, scale, unit) {
   const strength = clamp01(figure.level - 3) * layerAlpha("b") * state.layers.b;
   if (strength <= 0.01) return strength;
 
-  const radius = 0.0105;
-  ctx.lineWidth = Math.max(0.6, 1.5 * scale) * unit;
+  const radius = 0.0075;
+  ctx.lineWidth = Math.max(0.6, 1.3 * scale) * unit;
   [1, 0].forEach((matches) => {
     ctx.beginPath();
     figure.waiting.forEach((bubble) => {
@@ -497,7 +497,7 @@ function drawWaiting(figure, color, now, t, scale, unit) {
     ctx.strokeStyle = color;
     ctx.globalAlpha = figure.alpha * strength * (matches ? 1 : 0.11);
     ctx.shadowColor = matches ? color : "transparent";
-    ctx.shadowBlur = matches ? 9 * pixelRatio : 0;
+    ctx.shadowBlur = matches ? 5 * pixelRatio : 0;
     ctx.stroke();
     ctx.shadowBlur = 0;
     ctx.shadowColor = "transparent";
@@ -505,25 +505,36 @@ function drawWaiting(figure, color, now, t, scale, unit) {
   return strength;
 }
 
+const neonCache = {};
+function neon(hex) {
+  if (!neonCache[hex]) {
+    const value = parseInt(hex.slice(1), 16);
+    const mix = (shift) =>
+      Math.round(((value >> shift) & 255) * 0.6 + 255 * 0.4);
+    neonCache[hex] = `rgb(${mix(16)},${mix(8)},${mix(0)})`;
+  }
+  return neonCache[hex];
+}
+
 function drawMicros(figure, color, t, scale, unit) {
   const strength = clamp01(figure.level - 4) * layerAlpha("e") * state.layers.e;
   if (strength <= 0.01) return;
 
-  const persistent = state.highlight === "e" || state.microCounts.size > 0;
-  ctx.strokeStyle = color;
-  ctx.lineJoin = "miter";
+  const persistent = true;
+  ctx.strokeStyle = neon(color);
+  ctx.lineJoin = "round";
   ctx.lineCap = "round";
   figure.micros.forEach((micro) => {
     const center =
       minuteStart(micro.m) + ((micro.i + 0.5) / micro.n) * MINUTE_SPAN;
-    const length = Math.min(
-      0.07,
-      (MINUTE_SPAN * ringRadius(figure, micro.k) * 0.9) / micro.n,
-    );
     const radius = ringRadius(figure, micro.k);
+    const length = Math.max(
+      0.035,
+      Math.min(0.085, (MINUTE_SPAN * radius * 0.9) / micro.n),
+    );
     const cos = Math.cos(center);
     const sin = Math.sin(center);
-    const amplitude = figure.spread * 0.3;
+    const amplitude = Math.min(figure.spread * 0.3, length * 0.42);
     const passage = ((micro.m + (micro.i + 0.5) / micro.n) * TAU) / 10;
     const delay =
       (((t * 0.5 + micro.k * 1.7 + figure.phase) % TAU) - passage + TAU) % TAU;
@@ -536,13 +547,23 @@ function drawMicros(figure, color, t, scale, unit) {
       if (index) ctx.lineTo(px, py);
       else ctx.moveTo(px, py);
     });
-    ctx.lineWidth = Math.max(0.7, (2.6 + 1.2 * glow) * scale) * unit;
-    const base = persistent ? 1 : 0.1;
-    ctx.globalAlpha =
+    const width = Math.max(0.8, (1.7 + 1.2 * glow) * scale) * unit;
+    const base = persistent ? 0.8 : 0.1;
+    const alpha =
       figure.alpha *
       strength *
       cellAlpha(figure.salidas, micro.k, micro.m) *
       (base + (1 - base) * glow);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width * 3.2;
+    ctx.globalAlpha = alpha * 0.22;
+    ctx.stroke();
+    ctx.lineWidth = width * 1.8;
+    ctx.globalAlpha = alpha * 0.45;
+    ctx.stroke();
+    ctx.strokeStyle = neon(color);
+    ctx.lineWidth = width;
+    ctx.globalAlpha = alpha;
     ctx.stroke();
   });
 }
