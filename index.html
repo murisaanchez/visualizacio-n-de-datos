@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pasos, micros y esperas · Ciudades puerto</title>
+    <title>Peatones, micros y esperas · Ciudades puerto</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
@@ -14,7 +14,7 @@
     <div class="stripe"></div>
 
     <header class="top">
-      <a class="lg" href="index.html">PASOS, MICROS Y ESPERAS</a>
+      <span></span>
       <nav id="cty">
         <button class="tb on" data-c="cl">Chile</button>
         <button class="tb" data-c="ar">Argentina</button>
@@ -37,9 +37,9 @@
         </p>
         <div class="scenes">
           <div class="scene" data-fx="steps">
-            <p class="word" aria-hidden="true">Pasos</p>
+            <p class="word" aria-hidden="true">Peatones</p>
           </div>
-          <div class="scene" data-fx="dash">
+          <div class="scene" data-fx="flip">
             <p class="word" aria-hidden="true">Micros</p>
           </div>
           <div class="scene" data-fx="wait">
@@ -51,13 +51,13 @@
           </div>
           <div class="scene card">
             <h1>
-              <span class="ln"><i>PASOS, MICROS</i></span>
-              <span class="ln ac"><i>Y ESPERAS</i></span>
+              <span class="ln"><i>PEATONES, MICROS</i></span>
+              <span class="ln"><i>Y ESPERAS</i></span>
               <span class="ln low"><i>EN CIUDADES PUERTO</i></span>
             </h1>
             <p class="sub">
-              Lo que pasa y lo que espera en tres esquinas de las plazas de
-              Valparaíso y Buenos Aires.
+              Lo que transita y lo que espera en tres esquinas de la Plaza de
+              Mayo y de la Plaza Sotomayor.
             </p>
           </div>
         </div>
@@ -78,8 +78,8 @@
             >
           </h2>
           <p class="bd">
-            Anotamos minuto a minuto quién camina, quién espera y cuándo pasa la
-            micro.
+            Anotamos minuto a minuto quién camina, quién espera y cuántas micros
+            pasan.
           </p>
         </div>
         <div class="cards">
@@ -121,8 +121,8 @@
         <div class="col">
           <p class="tag" style="--c: var(--e3)">02 — Varias salidas</p>
           <h2>
-            Diez anillos =<br />diez salidas<br /><span style="--c: var(--e3)"
-              >de observación.</span
+            Diez anillos<br />son<br /><span style="--c: var(--e3)"
+              >diez salidas.</span
             >
           </h2>
           <p class="bd">
@@ -177,32 +177,58 @@
         <div class="col">
           <p class="tag" style="--c: var(--e1)">06 — Peatones</p>
           <h2>
-            Una persona<br />que cruza =<br /><span style="--c: var(--e1)"
-              >punto blanco.</span
+            Una persona<br />que transita =<br /><span style="--c: var(--e1)"
+              >un punto blanco.</span
             >
           </h2>
-          <p class="bd">
-            Cada punto es una persona que pasó caminando por su minuto.
-          </p>
+          <p class="bd">Cada punto es una persona que transitó en su minuto.</p>
         </div>
       </section>
 
-      <section class="stp question" data-lv="0">
+      <section class="stp question reel" data-lv="0">
+        <canvas class="fx" id="qf"></canvas>
         <p class="tag">La pregunta</p>
-        <h2 class="q">
-          <span class="f">¿Cómo tensionan los</span>
-          <span class="k k0" style="--c: var(--ye)">peatones</span>
-          <span class="f">y el</span>
-          <span class="k k1" style="--c: var(--e3)"
-            >ritmo del transporte público</span
-          >
-          <span class="f">las</span>
-          <span class="k k2" style="--c: var(--e1)">esquinas</span>
-          <span class="f">de las</span>
-          <span class="k k3" style="--c: var(--tz)">ciudades puerto</span
-          ><span class="f">?</span>
-        </h2>
-        <p class="tag go">Baja para aprender a leerla ↓</p>
+        <div class="scenes">
+          <div class="scene" data-fx="steps">
+            <p class="lead" aria-hidden="true">¿Cómo tensionan los</p>
+            <p class="word" aria-hidden="true">Peatones</p>
+            <div class="sh ring" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="scene" data-fx="flip">
+            <p class="lead" aria-hidden="true">y el</p>
+            <p class="word" aria-hidden="true">
+              Ritmo del<br />transporte<br />público
+            </p>
+            <div class="sh bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="scene" data-fx="wait">
+            <p class="lead" aria-hidden="true">las</p>
+            <p class="word" aria-hidden="true">
+              Esquinas<i class="cursor"></i>
+            </p>
+            <div class="sh cross" aria-hidden="true"><i></i><i></i></div>
+          </div>
+          <div class="scene" data-fx="rise">
+            <p class="lead" aria-hidden="true">de las</p>
+            <p class="word" aria-hidden="true">Ciudades<br />puerto?</p>
+            <div class="sh grid" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="scene card">
+            <h2 class="q">
+              ¿Cómo tensionan los <span class="k">peatones</span> y el
+              <span class="k">ritmo del transporte público</span> las
+              <span class="k">esquinas</span> de las
+              <span class="k">ciudades puerto</span>?
+            </h2>
+          </div>
+        </div>
+        <div class="foot">
+          <p class="tag">Baja para aprender a leerla ↓</p>
+        </div>
       </section>
 
       <section id="explore"></section>

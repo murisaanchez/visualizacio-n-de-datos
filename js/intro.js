@@ -51,6 +51,39 @@
     },
   ];
 
+  const questionScenes = [
+    {
+      bg: COLORS.yellow,
+      ink: COLORS.ink,
+      duration: 2.8,
+      enter: { type: "circle", length: 0.9 },
+    },
+    {
+      bg: COLORS.pink,
+      ink: COLORS.ink,
+      duration: 2.8,
+      enter: { type: "stripes", length: 0.9 },
+    },
+    {
+      bg: COLORS.red,
+      ink: COLORS.white,
+      duration: 3,
+      enter: { type: "slide", length: 0.6 },
+    },
+    {
+      bg: COLORS.blue,
+      ink: COLORS.ink,
+      duration: 2.8,
+      enter: { type: "circle", length: 0.8, origin: [1, 1] },
+    },
+    {
+      bg: COLORS.navy,
+      ink: COLORS.white,
+      duration: 8,
+      enter: { type: "stripes", length: 0.9 },
+    },
+  ];
+
   const reels = [];
 
   function refreshTop() {
@@ -279,67 +312,24 @@
   });
 
   const questionSection = document.querySelector(".question");
-  const heading = questionSection.querySelector(".q");
-  const words = [];
-
-  heading.querySelectorAll(".f, .k").forEach((group) => {
-    const parts = group.textContent.trim().split(/\s+/);
-    group.textContent = "";
-    parts.forEach((part, index) => {
-      const word = document.createElement("span");
-      word.className = "w";
-      word.textContent = part;
-      group.appendChild(word);
-      if (index < parts.length - 1)
-        group.appendChild(document.createTextNode(" "));
-      words.push({ word, group });
-    });
-  });
-
-  const player = { step: 0, timer: null, active: false };
-
-  const flash = (word) => {
-    word.classList.add("now");
-    setTimeout(() => word.classList.remove("now"), 320);
-  };
-
-  words.forEach(({ word }) =>
-    word.addEventListener("pointerenter", () => flash(word)),
+  questionSection.querySelectorAll(".word").forEach(splitLetters);
+  const question = createReel(
+    questionSection,
+    document.querySelector("#qf"),
+    questionScenes,
   );
 
-  function resetQuestion() {
-    clearTimeout(player.timer);
-    player.step = 0;
-    questionSection.classList.remove("done");
-    heading
-      .querySelectorAll(".lit")
-      .forEach((group) => group.classList.remove("lit"));
-  }
-
-  function tick() {
-    if (!player.active) return;
-    if (player.step < words.length) {
-      const { word, group } = words[player.step++];
-      flash(word);
-      if (group.classList.contains("k")) group.classList.add("lit");
-      player.timer = setTimeout(tick, 230);
-    } else {
-      questionSection.classList.add("done");
-      player.timer = setTimeout(() => {
-        resetQuestion();
-        player.timer = setTimeout(tick, 700);
-      }, 4500);
-    }
-  }
-
-  new IntersectionObserver(
-    (entries) => {
-      const active = entries[0].intersectionRatio >= 0.9;
-      if (active === player.active) return;
-      player.active = active;
-      resetQuestion();
-      if (active) player.timer = setTimeout(tick, 600);
-    },
-    { threshold: [0, 0.9, 1] },
-  ).observe(questionSection);
+  addEventListener("pointerdown", (event) => {
+    if (event.target.closest(".top, button, a")) return;
+    const box = questionSection.getBoundingClientRect();
+    if (
+      question.active &&
+      event.clientY >= box.top &&
+      event.clientY <= box.bottom
+    )
+      question.next(
+        event.clientX - question.stage.left,
+        event.clientY - question.stage.top,
+      );
+  });
 })();
