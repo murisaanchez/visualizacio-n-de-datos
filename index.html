@@ -94,7 +94,7 @@
             <span>Esquinas E1, E3 y E4 · diez salidas cada una</span>
           </button>
           <button class="cd" data-c="ar" style="--c: var(--ye)">
-            <span class="rg" data-rings="3" data-colors="--ye,--az,--ro"></span>
+            <span class="rg" data-rings="3" data-colors="--ye,--e1,--ro"></span>
             <b>Buenos Aires · Argentina</b>
             <span>Plaza de Mayo</span>
             <span>Esquinas E2, E3 y E4 · tres salidas cada una</span>
@@ -121,7 +121,7 @@
         <div class="col">
           <p class="tag" style="--c: var(--e3)">02 — Varias salidas</p>
           <h2>
-            Diez anillos<br />son<br /><span style="--c: var(--e3)"
+            Diez anillos =<br /><span style="--c: var(--e3)"
               >diez salidas.</span
             >
           </h2>
@@ -162,14 +162,9 @@
         <div class="col">
           <p class="tag" style="--c: var(--az)">05 — Micros</p>
           <h2>
-            Cada micro<br />hace latir<br /><span style="--c: var(--az)"
-              >el anillo.</span
-            >
+            Cada micro<br />= <span style="--c: var(--az)">un latido.</span>
           </h2>
-          <p class="bd">
-            Cada latido es una micro, sobre la línea del anillo y en el minuto
-            en que pasó.
-          </p>
+          <p class="bd">Cuando pasa una micro,<br />el anillo late una vez.</p>
         </div>
       </section>
 
@@ -177,57 +172,23 @@
         <div class="col">
           <p class="tag" style="--c: var(--e1)">06 — Peatones</p>
           <h2>
-            Una persona<br />que transita =<br /><span style="--c: var(--e1)"
-              >un punto blanco.</span
-            >
+            Una persona<br />que transita<br />=
+            <span style="--c: var(--e1)">un punto<br />blanco.</span>
           </h2>
           <p class="bd">Cada punto es una persona que transitó en su minuto.</p>
         </div>
       </section>
 
       <section class="stp question reel" data-lv="0">
-        <canvas class="fx" id="qf"></canvas>
         <p class="tag">La pregunta</p>
-        <div class="scenes">
-          <div class="scene" data-fx="steps">
-            <p class="lead" aria-hidden="true">¿Cómo tensionan los</p>
-            <p class="word" aria-hidden="true">Peatones</p>
-            <div class="sh ring" aria-hidden="true"><i></i></div>
-          </div>
-          <div class="scene" data-fx="flip">
-            <p class="lead" aria-hidden="true">y el</p>
-            <p class="word" aria-hidden="true">
-              Ritmo del<br />transporte<br />público
-            </p>
-            <div class="sh bars" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-          <div class="scene" data-fx="wait">
-            <p class="lead" aria-hidden="true">las</p>
-            <p class="word" aria-hidden="true">
-              Esquinas<i class="cursor"></i>
-            </p>
-            <div class="sh cross" aria-hidden="true"><i></i><i></i></div>
-          </div>
-          <div class="scene" data-fx="rise">
-            <p class="lead" aria-hidden="true">de las</p>
-            <p class="word" aria-hidden="true">Ciudades<br />puerto?</p>
-            <div class="sh grid" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-          <div class="scene card">
-            <h2 class="q">
-              ¿Cómo tensionan los <span class="k">peatones</span> y el
-              <span class="k">ritmo del transporte público</span> las
-              <span class="k">esquinas</span> de las
-              <span class="k">ciudades puerto</span>?
-            </h2>
-          </div>
-        </div>
+        <h2 class="q">
+          ¿Cómo tensionan los <span class="k" data-k="0">peatones</span> y el
+          <span class="k" data-k="1">ritmo del transporte público</span> las
+          <span class="k" data-k="2">esquinas</span> de las
+          <span class="k" data-k="3">ciudades puerto</span>?
+        </h2>
         <div class="foot">
-          <p class="tag">Baja para aprender a leerla ↓</p>
+          <p class="tag">Ver visualización ↓</p>
         </div>
       </section>
 
@@ -297,47 +258,60 @@
       <h3>Filtros</h3>
       <p id="cnt"></p>
 
-      <p class="lb">Salida</p>
-      <div id="sal"></div>
+      <section class="fs">
+        <p class="lb">Mostrar</p>
+        <div id="show" class="seg two">
+          <button class="tb" data-v="all">Todo</button>
+          <button class="tb" data-v="d">Solo peatones</button>
+          <button class="tb" data-v="e">Solo micros</button>
+          <button class="tb" data-v="b">Solo gente esperando</button>
+        </div>
+      </section>
 
-      <p class="lb">Minutos <b id="mr">1 a 10</b></p>
-      <input type="range" id="m0" min="0" max="9" value="0" />
-      <input type="range" id="m1" min="0" max="9" value="9" />
+      <section class="fs">
+        <p class="lb">Salida</p>
+        <div id="sal" class="seg c5"></div>
+      </section>
 
-      <p class="lb">Momento del día</p>
-      <div id="part">
-        <button class="tb" data-p="man">Mañana</button>
-        <button class="tb" data-p="tar">Tarde</button>
-        <button class="tb" data-p="noc">Noche</button>
-      </div>
+      <section class="fs">
+        <p class="lb">Minutos <b id="mr">1 a 10</b></p>
+        <input type="range" id="m0" min="0" max="9" value="0" />
+        <input type="range" id="m1" min="0" max="9" value="9" />
+      </section>
 
-      <p class="lb">Micros en ese minuto</p>
-      <div id="mc">
-        <button class="tb" data-c="0">Ninguna</button>
-        <button class="tb" data-c="1">1</button>
-        <button class="tb" data-c="2">2</button>
-        <button class="tb" data-c="3">3 o más</button>
-      </div>
+      <section class="fs">
+        <p class="lb">Momento del día</p>
+        <div id="part" class="seg c3">
+          <button class="tb" data-p="man">Mañana</button>
+          <button class="tb" data-p="tar">Tarde</button>
+          <button class="tb" data-p="noc">Noche</button>
+        </div>
+      </section>
 
-      <p class="lb">Personas esperando, mínimo <b id="wv">0</b></p>
-      <input type="range" id="wr" min="0" max="15" value="0" />
+      <section class="fs">
+        <p class="lb">Micros en ese minuto</p>
+        <div id="mc" class="seg two">
+          <button class="tb" data-c="0">Ninguna</button>
+          <button class="tb" data-c="1">1</button>
+          <button class="tb" data-c="2">2</button>
+          <button class="tb" data-c="3">3 o más</button>
+        </div>
+      </section>
 
-      <p class="lb">Peatones por minuto, mínimo <b id="pv">0</b></p>
-      <input type="range" id="pr" min="0" max="50" value="0" />
+      <section class="fs">
+        <p class="lb">Esperando, mínimo <b id="wv">0</b></p>
+        <input type="range" id="wr" min="0" max="15" value="0" />
+        <p class="lb">Peatones, mínimo <b id="pv">0</b></p>
+        <input type="range" id="pr" min="0" max="50" value="0" />
+      </section>
 
-      <p class="lb">Reproducir</p>
-      <p>
+      <section class="fs go">
         <button class="tb" id="play">Reproducir los 10 minutos</button>
+        <button class="tb" id="rst" hidden>Volver a lo normal</button>
         <span id="clk"></span>
-      </p>
-      <p class="sm">
-        Muestra un minuto cada 1,5 segundos, en todos los anillos.
-      </p>
+      </section>
 
-      <p><button class="tb" id="clr">Limpiar todo</button></p>
-      <p class="sm">
-        Lo que no cumple el filtro queda tenue, para no perder la forma.
-      </p>
+      <button class="tb clear" id="clr">Limpiar todo</button>
     </aside>
 
     <script src="data/chile.js"></script>

@@ -20,7 +20,7 @@ const CORNER_COLOR = {
   E3: PALETTE.e3,
   E4: PALETTE.e4,
   A2: PALETTE.ye,
-  A3: PALETTE.az,
+  A3: PALETTE.e1,
   A4: PALETTE.ro,
 };
 const BURST_COLORS = [
@@ -97,6 +97,7 @@ const state = {
   highlight: null,
   playMinute: -1,
   playing: 0,
+  paused: 0,
   mouse: null,
   hover: null,
   captionBox: null,
@@ -935,6 +936,11 @@ function sync() {
   $$("#key [data-t]").forEach((item) =>
     item.classList.toggle("off", !state.layers[item.dataset.l]),
   );
+  const lone = Object.keys(state.layers).filter((key) => state.layers[key]);
+  const mode = lone.length === 3 ? "all" : lone.length === 1 ? lone[0] : "";
+  $$("#show .tb").forEach((button) =>
+    button.classList.toggle("on", button.dataset.v === mode),
+  );
   $$("#sal .tb").forEach((button) =>
     button.classList.toggle("on", state.salidas.has(+button.dataset.s)),
   );
@@ -1010,6 +1016,17 @@ $$("#key li").forEach((item) => {
   item.onmouseleave = () => (state.highlight = null);
 });
 
+$("#show").onclick = (event) => {
+  const button = event.target.closest("button[data-v]");
+  if (!button) return;
+  const only = button.dataset.v;
+  state.layers =
+    only === "all"
+      ? { b: 1, e: 1, d: 1 }
+      : { b: +(only === "b"), e: +(only === "e"), d: +(only === "d") };
+  sync();
+};
+
 toggleIn("#sal", state.salidas, "s", true);
 toggleIn("#part", state.parts, "p", false);
 toggleIn("#mc", state.microCounts, "c", true);
@@ -1069,21 +1086,37 @@ addEventListener("pointerdown", (event) => {
 const playButton = $("#play");
 const clock = $("#clk");
 const stopButton = $("#pb");
+const resetButton = $("#rst");
 const MINUTE_MS = 1500;
 let playStart = 0;
 let shownMinute = -2;
 
+let pausedAt = 0;
+
+function showPlayback() {
+  const minute = state.playMinute + 1;
+  const paused = state.paused;
+  playButton.textContent = !state.playing
+    ? "Reproducir los 10 minutos"
+    : paused
+      ? "Seguir desde el minuto " + minute
+      : "Pausar";
+  stopButton.hidden = !state.playing;
+  resetButton.hidden = !state.playing;
+  stopButton.textContent =
+    (paused ? "Seguir · minuto " : "Pausar · minuto ") + minute;
+  clock.textContent = state.playing
+    ? (paused ? "en pausa · minuto " : "minuto ") + minute
+    : "";
+}
+
 function setPlayback(on) {
   state.playing = on ? 1 : 0;
+  state.paused = 0;
   state.playMinute = -1;
   shownMinute = -2;
   if (on) playStart = performance.now();
-  playButton.textContent = on ? "Detener" : "Reproducir los 10 minutos";
-  stopButton.hidden = !on;
-  if (!on) {
-    clock.textContent = "";
-    stopButton.textContent = "";
-  }
+  showPlayback();
   sync();
 }
 
@@ -1091,19 +1124,27 @@ function stopPlayback() {
   if (state.playing) setPlayback(0);
 }
 
-playButton.onclick = () => setPlayback(!state.playing);
-stopButton.onclick = () => setPlayback(0);
+function togglePause() {
+  if (!state.playing) return;
+  if (state.paused) playStart += performance.now() - pausedAt;
+  else pausedAt = performance.now();
+  state.paused = state.paused ? 0 : 1;
+  showPlayback();
+}
+
+playButton.onclick = () => (state.playing ? togglePause() : setPlayback(1));
+stopButton.onclick = togglePause;
+resetButton.onclick = () => setPlayback(0);
 
 function tick() {
-  if (state.playing) {
+  if (state.playing && !state.paused) {
     const minute = Math.floor((performance.now() - playStart) / MINUTE_MS);
     if (minute > 9) {
       setPlayback(0);
     } else if (minute !== shownMinute) {
       shownMinute = minute;
       state.playMinute = minute;
-      clock.textContent = "minuto " + (minute + 1);
-      stopButton.textContent = "Detener · minuto " + (minute + 1);
+      showPlayback();
     }
   }
   requestAnimationFrame(tick);

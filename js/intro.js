@@ -51,39 +51,6 @@
     },
   ];
 
-  const questionScenes = [
-    {
-      bg: COLORS.yellow,
-      ink: COLORS.ink,
-      duration: 2.8,
-      enter: { type: "circle", length: 0.9 },
-    },
-    {
-      bg: COLORS.pink,
-      ink: COLORS.ink,
-      duration: 2.8,
-      enter: { type: "stripes", length: 0.9 },
-    },
-    {
-      bg: COLORS.red,
-      ink: COLORS.white,
-      duration: 3,
-      enter: { type: "slide", length: 0.6 },
-    },
-    {
-      bg: COLORS.blue,
-      ink: COLORS.ink,
-      duration: 2.8,
-      enter: { type: "circle", length: 0.8, origin: [1, 1] },
-    },
-    {
-      bg: COLORS.navy,
-      ink: COLORS.white,
-      duration: 8,
-      enter: { type: "stripes", length: 0.9 },
-    },
-  ];
-
   const reels = [];
 
   function refreshTop() {
@@ -312,24 +279,48 @@
   });
 
   const questionSection = document.querySelector(".question");
-  questionSection.querySelectorAll(".word").forEach(splitLetters);
-  const question = createReel(
-    questionSection,
-    document.querySelector("#qf"),
-    questionScenes,
-  );
+  const questionReel = {
+    visible: false,
+    shown: 0,
+    scenes: [{ ink: "#0b0b0d" }],
+  };
+  reels.push(questionReel);
 
-  addEventListener("pointerdown", (event) => {
-    if (event.target.closest(".top, button, a")) return;
-    const box = questionSection.getBoundingClientRect();
-    if (
-      question.active &&
-      event.clientY >= box.top &&
-      event.clientY <= box.bottom
-    )
-      question.next(
-        event.clientX - question.stage.left,
-        event.clientY - question.stage.top,
-      );
-  });
+  let count = 0;
+  function wrapWords(node) {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === 3) {
+        const fragment = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            fragment.appendChild(document.createTextNode(part));
+            return;
+          }
+          const word = document.createElement("span");
+          word.className = "w";
+          word.style.setProperty("--n", count++);
+          word.textContent = part;
+          fragment.appendChild(word);
+        });
+        child.replaceWith(fragment);
+      } else if (child.classList.contains("k")) {
+        wrapWords(child);
+        child.style.setProperty("--d", count * 0.24 + 0.15 + "s");
+      }
+    });
+  }
+  wrapWords(questionSection.querySelector(".q"));
+
+  new IntersectionObserver(
+    ([entry]) => {
+      const ratio = entry.intersectionRatio;
+      if (ratio >= 0.9) questionReel.visible = true;
+      else if (ratio < 0.1) questionReel.visible = false;
+      else return;
+      questionSection.classList.toggle("on", questionReel.visible);
+      refreshTop();
+    },
+    { threshold: [0, 0.1, 0.9, 1] },
+  ).observe(questionSection);
 })();
