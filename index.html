@@ -1,46 +1,322 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caminar o esperar · Plaza Sotomayor</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
-<nav class="nv"><button id="prev" aria-label="Anterior">‹</button><span id="dots"></span><button id="next" aria-label="Siguiente">›</button></nav>
-<button class="skip" id="skip">Saltar a la visualización →</button>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pasos, micros y esperas · Ciudades puerto</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="stripe"></div>
 
-<section class="s on hero"><p class="lb">Visualización de datos · Plaza Sotomayor, Valparaíso · Chile</p>
-<h1>CAMINAR<br>O ESPERAR</h1><p class="ld">Peatones, micros y espera en tres esquinas de Plaza Sotomayor</p>
-<svg class="ecg" viewBox="0 0 600 80" preserveAspectRatio="none"><path d="M0 40H190l8-4 8 4h20l10-34 12 66 10-32h14l8-10 8 10H600"/></svg>
-<button id="beat" class="beat"><i></i><i></i><svg viewBox="0 0 60 30"><path d="M0 15h14l5-9 6 18 6-9h29"/></svg></button><span class="mk" style="right:9vw;top:19vh">toca el latido</span></section>
+    <header class="top">
+      <a class="lg" href="index.html">PASOS, MICROS Y ESPERAS</a>
+      <nav id="cty">
+        <button class="tb on" data-c="cl">Chile</button>
+        <button class="tb" data-c="ar">Argentina</button>
+        <button class="tb" data-c="all">Todas</button>
+        <button class="tb" id="fb">Filtros</button>
+      </nav>
+      <a class="tb" href="about.html">Acerca</a>
+    </header>
 
-<section class="s map"><div><p class="lb">Dónde · 02 / 06</p><h2>Seis esquinas.<br>Elegimos tres.</h2><p class="ld">En todas contamos peatones, micros y vehículos. Aquí mostramos las tres donde se registró espera de micros.</p></div>
-<div class="mp"><span class="mk">toca las esquinas encendidas · <b id="c1">0 / 3</b></span>
-<div class="g"><i>COCHRANE</i><i>BLANCO</i><b class="x">E6</b><button class="pt" style="--c:var(--e3)">E3</button><b class="x">E2</b><b class="x">E5</b><button class="pt" style="--c:var(--e4)">E4</button><button class="pt" style="--c:var(--e1)">E1</button></div>
-<p class="sm">E2, E5 y E6: sin espera de micros registrada</p></div></section>
+    <canvas id="cv"></canvas>
+    <div id="tag"></div>
+    <p id="cc"></p>
+    <button class="tb" id="pb" hidden></button>
 
-<section class="s"><div class="w"><p class="lb">Qué contamos · 03 / 06</p><h2>Tres cosas. Pruébalas.</h2>
-<div class="cards">
-<div class="st" data-k="p"><p class="lb">Punto · peatones</p><h3>Una persona, un punto</h3><p>Cada punto es un peatón que cruza.</p><div class="zn"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div><button class="btn">+ 1 peatón</button></div>
-<div class="st" data-k="l"><p class="lb" style="color:var(--e1)">Latido · micros</p><h3>Una micro, un latido</h3><p>Cada micro que pasa hace latir el anillo.</p><div class="zn"><svg viewBox="0 0 350 150"><path d="M0 75H110l16-15 14 15h20l20-65 28 120 18-55h126"/></svg></div><button class="btn">Pasó una micro</button></div>
-<div class="st" data-k="b"><p class="lb" style="color:var(--e3)">Burbuja · espera</p><h3>Una persona, una burbuja</h3><p>Cada burbuja es alguien esperando la micro.</p><div class="zn"><i class="bb" style="left:12%;top:50%;--s:44px"></i><i class="bb" style="left:34%;top:22%;--s:32px"></i><i class="bb" style="left:52%;top:58%;--s:52px"></i><i class="bb" style="left:76%;top:25%;--s:36px"></i></div><button class="btn">Explotar</button></div></div>
-<p class="sm" id="c2">Probaste 0 de 3</p></div></section>
+    <main id="story">
+      <section class="stp hero reel" data-lv="0">
+        <canvas class="fx" id="hf"></canvas>
+        <p class="tag">
+          Valparaíso · Buenos Aires<br />Visualización de datos de terreno
+        </p>
+        <div class="scenes">
+          <div class="scene" data-fx="steps">
+            <p class="word" aria-hidden="true">Pasos</p>
+          </div>
+          <div class="scene" data-fx="dash">
+            <p class="word" aria-hidden="true">Micros</p>
+          </div>
+          <div class="scene" data-fx="wait">
+            <p class="word" aria-hidden="true">Esperas<i class="cursor"></i></p>
+          </div>
+          <div class="scene" data-fx="meet">
+            <p class="word two from-left" aria-hidden="true">En ciudades</p>
+            <p class="word two from-right" aria-hidden="true">puerto</p>
+          </div>
+          <div class="scene card">
+            <h1>
+              <span class="ln"><i>PASOS, MICROS</i></span>
+              <span class="ln ac"><i>Y ESPERAS</i></span>
+              <span class="ln low"><i>EN CIUDADES PUERTO</i></span>
+            </h1>
+            <p class="sub">
+              Lo que pasa y lo que espera en tres esquinas de las plazas de
+              Valparaíso y Buenos Aires.
+            </p>
+          </div>
+        </div>
+        <div class="foot">
+          <p class="tag">Baja para empezar ↓</p>
+          <nav class="pips"></nav>
+        </div>
+      </section>
 
-<section class="s q"><div class="w"><p class="lb">La pregunta · 04 / 06</p><h2 class="big">¿Qué tensiona más las esquinas de Plaza Sotomayor: la cantidad de peatones que pasan o el ritmo del transporte público?</h2><p class="ld">Seis esquinas observadas minuto a minuto. El método completo está en <a href="about.html">About</a>.</p></div>
-<div class="fl"><span class="mk">explota 3 burbujas · <b id="c3">0 / 3</b></span><i class="bb" style="--s:96px;--c:var(--e1)"></i><i class="bb" style="--s:68px;--c:var(--e3)"></i><i class="bb" style="--s:120px;--c:var(--e4)"></i></div></section>
+      <section class="stp origin" data-lv="-1">
+        <div class="tx">
+          <p class="tag" style="--c: var(--ye)">
+            00 — De dónde vienen los datos
+          </p>
+          <h2>
+            Dos plazas,<br />dos ciudades<br /><span style="--c: var(--ye)"
+              >puerto.</span
+            >
+          </h2>
+          <p class="bd">
+            Anotamos minuto a minuto quién camina, quién espera y cuándo pasa la
+            micro.
+          </p>
+        </div>
+        <div class="cards">
+          <button class="cd" data-c="cl" style="--c: var(--e1)">
+            <span
+              class="rg"
+              data-rings="10"
+              data-colors="--e1,--e3,--e4"
+            ></span>
+            <b>Valparaíso · Chile</b>
+            <span>Plaza Sotomayor</span>
+            <span>Esquinas E1, E3 y E4 · diez salidas cada una</span>
+          </button>
+          <button class="cd" data-c="ar" style="--c: var(--ye)">
+            <span class="rg" data-rings="3" data-colors="--ye,--az,--ro"></span>
+            <b>Buenos Aires · Argentina</b>
+            <span>Plaza de Mayo</span>
+            <span>Esquinas E2, E3 y E4 · tres salidas cada una</span>
+          </button>
+        </div>
+      </section>
 
-<section class="s how"><div class="gd"><canvas id="guide" data-e="E3" data-lab="1"></canvas></div>
-<div class="w"><p class="lb">Cómo leer · 05 / 06</p>
-<ul class="kl" id="kl"><li data-l="r"><b>Anillo</b><span>Una salida a terreno (S1 a S10)</span></li><li data-l="r"><b>División</b><span>Un minuto de observación (1 a 10 min)</span></li><li data-l="b"><b>Burbuja</b><span>Una persona esperando la micro</span></li><li data-l="e"><b>Latido</b><span>Una micro que pasa</span></li><li data-l="d"><b>Punto</b><span>Una persona que cruza</span></li></ul>
-<span class="mk">pasa el cursor por cada elemento</span><button class="btn pr" id="gov">Ver la visualización</button></div></section>
+      <section class="stp" data-lv="1">
+        <div class="col">
+          <p class="tag" style="--c: var(--e1)">01 — Una salida</p>
+          <h2>
+            Diez minutos<br />mirando<br /><span style="--c: var(--e1)"
+              >una esquina.</span
+            >
+          </h2>
+          <p class="bd">
+            En cada salida observamos una esquina diez minutos. Eso es un
+            anillo.
+          </p>
+        </div>
+      </section>
 
-<section class="s viz">
-<header class="vh"><b>CAMINAR O ESPERAR</b><nav><a class="on">Visualización</a><a href="about.html">About</a></nav><div id="pais"><button class="chip on" data-p="cl">Chile</button><button class="chip" data-p="ar">Argentina</button></div></header>
-<div class="qr"><div><small class="lb">La pregunta</small><p>¿Qué tensiona más las esquinas: la cantidad de peatones o el ritmo del transporte público?</p></div><button class="btn" id="play">Reproducir los 10 minutos</button></div>
-<div class="row" id="row">
-<figure class="fig"><canvas data-e="E1"></canvas><div class="tip" hidden></div><figcaption><i style="background:var(--e1)"></i><b>E1</b> calle Blanco · 10 salidas</figcaption></figure>
-<figure class="fig"><canvas data-e="E3"></canvas><div class="tip" hidden></div><figcaption><i style="background:var(--e3)"></i><b>E3</b> calle Cochrane · 10 salidas</figcaption></figure>
-<figure class="fig"><canvas data-e="E4"></canvas><div class="tip" hidden></div><figcaption><i style="background:var(--e4)"></i><b>E4</b> calle Cochrane · 10 salidas</figcaption></figure></div>
-<div class="ar" id="ar" hidden><span class="mk">los datos de Argentina llegan pronto</span><p>Misma estructura: 10 anillos por esquina, 10 minutos por anillo y los mismos tres elementos.</p></div>
-<dl class="leg" id="leg"><div data-l="b"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10"/></svg><dt>Burbuja</dt><dd>una persona esperando</dd></div><div data-l="e"><svg viewBox="0 0 44 30"><path d="M0 18h10l5-12 7 22 5-10h17"/></svg><dt>Latido</dt><dd>una micro que pasa</dd></div><div data-l="d"><svg viewBox="0 0 30 30"><circle cx="8" cy="9" r="2.5"/><circle cx="21" cy="12" r="2.5"/><circle cx="13" cy="22" r="2.5"/></svg><dt>Punto</dt><dd>una persona que cruza</dd></div><div data-l="r"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/><path d="M15 15V3M15 15l11-6"/></svg><dt>Anillo y división</dt><dd>una salida · un minuto</dd></div></dl>
-<div class="bar" id="bar"><span class="lb">Esquina</span><button class="chip on" data-e="E1"><i style="background:var(--e1)"></i>E1</button><button class="chip on" data-e="E3"><i style="background:var(--e3)"></i>E3</button><button class="chip on" data-e="E4"><i style="background:var(--e4)"></i>E4</button><span class="lb">Capas</span><button class="chip on" data-l="b">Burbujas</button><button class="chip on" data-l="e">Latidos</button><button class="chip on" data-l="d">Peatones</button><span class="sp"></span><button class="btn" id="more">Más filtros</button><button class="lk" id="clr">Limpiar</button></div>
-<aside class="dr" id="dr"><div class="vh2"><b>Filtros</b><button class="lk" id="clr2">Limpiar todo</button></div><p class="lb">Salidas</p><div class="wr" id="sal"></div><p class="lb">Espera</p><button class="chip" id="hi">Solo minutos con 5 o más esperando</button><p class="lb">Tiempo</p><p class="sm" id="clk">Reproduce para ver el barrido de minutos</p></aside>
-</section>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+      <section class="stp" data-lv="2">
+        <div class="col">
+          <p class="tag" style="--c: var(--e3)">02 — Varias salidas</p>
+          <h2>
+            Diez anillos =<br />diez salidas<br /><span style="--c: var(--e3)"
+              >de observación.</span
+            >
+          </h2>
+          <p class="bd">
+            La primera salida está al centro y la última, afuera.
+          </p>
+        </div>
+      </section>
+
+      <section class="stp" data-lv="3">
+        <div class="col">
+          <p class="tag" style="--c: var(--e4)">03 — Minuto a minuto</p>
+          <h2>
+            Cada anillo<br />se corta<br /><span style="--c: var(--e4)"
+              >en diez.</span
+            >
+          </h2>
+          <p class="bd">Cada porción del anillo es un minuto, del 1 al 10.</p>
+        </div>
+      </section>
+
+      <section class="stp" data-lv="4">
+        <div class="col">
+          <p class="tag" style="--c: var(--ro)">04 — Espera</p>
+          <h2>
+            Una persona<br />esperando =<br /><span style="--c: var(--ro)"
+              >burbuja sólida.</span
+            >
+          </h2>
+          <p class="bd">
+            Cada burbuja es una persona que espera, contada al final de cada
+            minuto.
+          </p>
+        </div>
+      </section>
+
+      <section class="stp" data-lv="5">
+        <div class="col">
+          <p class="tag" style="--c: var(--az)">05 — Micros</p>
+          <h2>
+            Cada micro<br />hace latir<br /><span style="--c: var(--az)"
+              >el anillo.</span
+            >
+          </h2>
+          <p class="bd">
+            Cada latido es una micro, sobre la línea del anillo y en el minuto
+            en que pasó.
+          </p>
+        </div>
+      </section>
+
+      <section class="stp" data-lv="6">
+        <div class="col">
+          <p class="tag" style="--c: var(--e1)">06 — Peatones</p>
+          <h2>
+            Una persona<br />que cruza =<br /><span style="--c: var(--e1)"
+              >punto blanco.</span
+            >
+          </h2>
+          <p class="bd">
+            Cada punto es una persona que pasó caminando por su minuto.
+          </p>
+        </div>
+      </section>
+
+      <section class="stp question" data-lv="0">
+        <p class="tag">La pregunta</p>
+        <h2 class="q">
+          <span class="f">¿Cómo tensionan los</span>
+          <span class="k k0" style="--c: var(--ye)">peatones</span>
+          <span class="f">y el</span>
+          <span class="k k1" style="--c: var(--e3)"
+            >ritmo del transporte público</span
+          >
+          <span class="f">las</span>
+          <span class="k k2" style="--c: var(--e1)">esquinas</span>
+          <span class="f">de las</span>
+          <span class="k k3" style="--c: var(--tz)">ciudades puerto</span
+          ><span class="f">?</span>
+        </h2>
+        <p class="tag go">Baja para aprender a leerla ↓</p>
+      </section>
+
+      <section id="explore"></section>
+    </main>
+
+    <aside id="ui">
+      <section class="blk">
+        <p class="bt" id="ct"></p>
+        <nav id="cn"></nav>
+      </section>
+      <section class="blk">
+        <p class="bt">Cómo leer</p>
+        <ul id="key">
+          <li data-l="d" data-t="1">
+            <svg viewBox="0 0 30 30">
+              <circle
+                cx="15"
+                cy="15"
+                r="2.6"
+                style="fill: var(--tz); fill-opacity: 0.85; stroke: none"
+              />
+            </svg>
+            <span><b>Peatones</b>punto</span>
+          </li>
+          <li data-l="e" data-t="1">
+            <svg viewBox="0 0 44 30">
+              <path
+                d="M0 18h8l2-3 2 3h3l3-14 4 24 3-10h19"
+                style="stroke: var(--kc, var(--e1))"
+              />
+            </svg>
+            <span><b>Micros</b>latido</span>
+          </li>
+          <li data-l="b" data-t="1">
+            <svg viewBox="0 0 30 30">
+              <circle
+                cx="15"
+                cy="15"
+                r="8"
+                style="
+                  fill: var(--kc, var(--e1));
+                  fill-opacity: 0.22;
+                  stroke: var(--kc, var(--e1));
+                  stroke-width: 2;
+                  filter: drop-shadow(0 0 3px var(--kc, var(--e1)));
+                "
+              />
+            </svg>
+            <span><b>Gente esperando</b>burbuja</span>
+          </li>
+        </ul>
+      </section>
+      <section class="blk" id="read">
+        <p class="bt rh">Pasa el cursor por un anillo</p>
+        <div class="rs">
+          <div><b id="rw">–</b><span>esperando</span></div>
+          <div><b id="rm">–</b><span>micros</span></div>
+          <div><b id="rp">–</b><span>peatones</span></div>
+        </div>
+        <p class="rd"></p>
+      </section>
+    </aside>
+
+    <aside id="dr">
+      <button class="tb x" id="dx" aria-label="Cerrar">Cerrar ×</button>
+      <h3>Filtros</h3>
+      <p id="cnt"></p>
+
+      <p class="lb">Salida</p>
+      <div id="sal"></div>
+
+      <p class="lb">Minutos <b id="mr">1 a 10</b></p>
+      <input type="range" id="m0" min="0" max="9" value="0" />
+      <input type="range" id="m1" min="0" max="9" value="9" />
+
+      <p class="lb">Momento del día</p>
+      <div id="part">
+        <button class="tb" data-p="man">Mañana</button>
+        <button class="tb" data-p="tar">Tarde</button>
+        <button class="tb" data-p="noc">Noche</button>
+      </div>
+
+      <p class="lb">Micros en ese minuto</p>
+      <div id="mc">
+        <button class="tb" data-c="0">Ninguna</button>
+        <button class="tb" data-c="1">1</button>
+        <button class="tb" data-c="2">2</button>
+        <button class="tb" data-c="3">3 o más</button>
+      </div>
+
+      <p class="lb">Personas esperando, mínimo <b id="wv">0</b></p>
+      <input type="range" id="wr" min="0" max="15" value="0" />
+
+      <p class="lb">Peatones por minuto, mínimo <b id="pv">0</b></p>
+      <input type="range" id="pr" min="0" max="50" value="0" />
+
+      <p class="lb">Reproducir</p>
+      <p>
+        <button class="tb" id="play">Reproducir los 10 minutos</button>
+        <span id="clk"></span>
+      </p>
+      <p class="sm">
+        Muestra un minuto cada 1,5 segundos, en todos los anillos.
+      </p>
+
+      <p><button class="tb" id="clr">Limpiar todo</button></p>
+      <p class="sm">
+        Lo que no cumple el filtro queda tenue, para no perder la forma.
+      </p>
+    </aside>
+
+    <script src="data/chile.js"></script>
+    <script src="data/argentina.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/intro.js"></script>
+  </body>
+</html>
