@@ -131,7 +131,14 @@ const rankOf = (metric, id) =>
     .sort((a, b) => STATS[b][metric] - STATS[a][metric])
     .indexOf(id);
 
+const CONCLUSION = {
+  E1: "Más peatones, espera baja",
+  E3: "Espera alta, más micros",
+  E4: "Menos peatones, espera alta",
+};
+
 function conclusion(id) {
+  if (CONCLUSION[id]) return CONCLUSION[id];
   const stats = STATS[id];
   const group = groupOf(id);
   const last = group.length - 1;
@@ -141,17 +148,17 @@ function conclusion(id) {
     .slice()
     .sort((a, b) => STATS[b].walking - STATS[a].walking)[0];
 
-  if (rankWalking === 0 && rankWaiting === 0) return "Más peatones, más espera";
+  if (rankWalking === 0 && rankWaiting === 0)
+    return "Más peatones, espera alta";
   if (rankWalking === 0 && rankWaiting === last)
-    return "Más peatones, menos espera";
-  if (rankWaiting === 0) return "Donde más se espera";
+    return "Más peatones, espera baja";
+  if (rankWaiting === 0) return "Espera alta";
   if (rankWalking === last && stats.waiting > STATS[busiest].waiting)
     return "Menos peatones, espera alta";
-  if (id !== busiest && stats.waiting >= STATS[busiest].waiting * 0.85) {
-    return "Menos peatones, espera parecida a " + label(busiest);
-  }
+  if (id !== busiest && stats.waiting >= STATS[busiest].waiting * 0.85)
+    return "Menos peatones, espera alta";
   if (rankWalking === last && rankWaiting === last)
-    return "Menos peatones, menos espera";
+    return "Menos peatones, espera baja";
   return "Intermedia";
 }
 
@@ -556,10 +563,10 @@ function drawMicros(figure, color, t, scale, unit) {
       (base + (1 - base) * glow);
     ctx.strokeStyle = color;
     ctx.lineWidth = width * 3.2;
-    ctx.globalAlpha = alpha * 0.22;
+    ctx.globalAlpha = alpha * 0.12;
     ctx.stroke();
     ctx.lineWidth = width * 1.8;
-    ctx.globalAlpha = alpha * 0.45;
+    ctx.globalAlpha = alpha * 0.3;
     ctx.stroke();
     ctx.strokeStyle = neon(color);
     ctx.lineWidth = width;
