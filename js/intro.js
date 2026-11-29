@@ -29,7 +29,7 @@
       bg: COLORS.pink,
       ink: COLORS.ink,
       duration: 2.6,
-      enter: { type: "stripes", length: 0.9 },
+      enter: { type: "diamond", length: 0.8 },
     },
     {
       bg: COLORS.red,
@@ -122,6 +122,18 @@
         context.fillStyle = target;
         context.beginPath();
         context.arc(wipe.x, wipe.y, ease(progress) * reach, 0, TAU);
+        context.fill();
+      } else if (wipe.type === "diamond") {
+        const reach =
+          Math.max(wipe.x, width - wipe.x) + Math.max(wipe.y, height - wipe.y);
+        const size = ease(progress) * reach;
+        context.fillStyle = target;
+        context.beginPath();
+        context.moveTo(wipe.x - size, wipe.y);
+        context.lineTo(wipe.x, wipe.y - size);
+        context.lineTo(wipe.x + size, wipe.y);
+        context.lineTo(wipe.x, wipe.y + size);
+        context.closePath();
         context.fill();
       } else if (wipe.type === "slide") {
         context.fillStyle = target;
