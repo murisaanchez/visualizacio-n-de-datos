@@ -71,34 +71,31 @@ $("#tls").innerHTML = cities
     const days = [...new Set(pts.map((p) => p.d))].sort(
       (a, b) => stamp(a) - stamp(b),
     );
-    const t0 = stamp(days[0]);
-    const t1 = stamp(days[days.length - 1]) + 864e5;
-    const pos = (t) => 3 + ((t - t0) / (t1 - t0)) * 94;
+    const n = days.length;
+    const colw = 100 / n;
+    const dayX = (d) => (days.indexOf(d) + 0.5) * colw;
     const lanes = topics
       .map(([tn], ti) => {
+        const guides = city.keys
+          .map(
+            ([key, col, label], ei) =>
+              `<u style="--c:var(${col});top:${ei * 26 + 13}px"><em>${label || key}</em></u>`,
+          )
+          .join("");
         const dots = pts
           .filter((p) => p.ti === ti)
           .map(
             (p) =>
-              `<i tabindex="0" data-m="${p.msg}" style="--c:var(${p.col});left:calc(${pos(p.t).toFixed(2)}% + ${p.x * 22}px - 10px);top:${10 + p.ei * 32}px"></i>`,
+              `<i tabindex="0" data-m="${p.msg}" style="--c:var(${p.col});left:calc(${dayX(p.d).toFixed(2)}% + ${(p.x - 0.5) * 16}px - 8px);top:${p.ei * 26 + 5}px"></i>`,
           )
           .join("");
-        return `<div class="ln2"><span>${tn}</span><div class="tr2">${dots}</div></div>`;
+        return `<div class="ln2"><span>${tn}</span><div class="tr2">${guides}${dots}</div></div>`;
       })
       .join("");
     const ticks = days
-      .map(
-        (d, k) =>
-          `<b style="left:${pos(stamp(d) + 432e5).toFixed(2)}%;top:${12 + (k % 3) * 24}px">${d}</b>`,
-      )
+      .map((d) => `<b style="left:${dayX(d).toFixed(2)}%">${d}</b>`)
       .join("");
-    const lg = city.keys
-      .map(
-        ([, col, label], i) =>
-          `<em style="--c:var(${col})">${label || city.keys[i][0]}</em>`,
-      )
-      .join("");
-    return `<div class="tc" style="--c:var(${city.c})"><h3>${city.name}</h3><div class="tsc"><div class="tl2">${lanes}<div class="tx2">${ticks}</div></div></div><div class="lg2">${lg}</div></div>`;
+    return `<div class="tc" style="--c:var(${city.c})"><h3>${city.name}</h3><div class="tsc"><div class="tl2">${lanes}<div class="tx2">${ticks}</div></div></div></div>`;
   })
   .join("");
 $$(".tr2 i").forEach((d) => {
@@ -301,3 +298,48 @@ $$(".k").forEach((k) => {
   k.addEventListener("blur", off);
   k.addEventListener("click", on);
 });
+
+/* Ajuste a la pantalla: las secciones de una sola pantalla se escalan para caber en el alto visible */
+(function () {
+  var ids = ["s3", "s4", "s5", "s6", "s8", "s9", "s10"];
+  var MIN = 0.7;
+  function fit() {
+    var vh = window.innerHeight;
+    ids.forEach(function (id) {
+      var s = document.getElementById(id);
+      if (!s) return;
+      var kids = Array.prototype.slice.call(s.children);
+      kids.forEach(function (k) {
+        k.style.zoom = "";
+      });
+      s.classList.add("fit");
+      var cs = getComputedStyle(s);
+      var avail = vh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var h = kids.reduce(function (a, k) {
+        return a + k.getBoundingClientRect().height;
+      }, 0);
+      var z = Math.max(MIN, Math.min(1, avail / h));
+      if (z < 1)
+        kids.forEach(function (k) {
+          k.style.zoom = z.toFixed(3);
+        });
+    });
+  }
+  function fitBlocks() {
+    var avail = window.innerHeight - 130;
+    document
+      .querySelectorAll("#s7 .pnl, #s2 .pt, #s2 .axw")
+      .forEach(function (e) {
+        e.style.zoom = "";
+        var h = e.getBoundingClientRect().height;
+        if (h > avail) e.style.zoom = Math.max(0.74, avail / h).toFixed(3);
+      });
+  }
+  window.addEventListener("resize", fitBlocks);
+  window.addEventListener("load", fitBlocks);
+  fitBlocks();
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();

@@ -18,7 +18,6 @@
     <div class="stripe"></div>
     <div class="pg" id="pg"></div>
     <header class="top">
-      <a class="lg" href="index.html">PEATONES, MICROS Y ESPERAS</a>
       <a class="tb" href="index.html">← Volver a la visualización</a>
     </header>
     <nav class="ix" id="ix" aria-label="Secciones"></nav>
@@ -515,6 +514,8 @@
                 </p>
               </article>
             </div>
+          </div>
+          <div class="pt">
             <p class="lb" data-r>Dinámica guiada en cuatro pasos</p>
             <ol class="pt-steps">
               <li data-r style="--c: var(--e1)">
@@ -618,7 +619,7 @@
                 <circle cx="20" cy="32" r="4" />
                 <circle cx="50" cy="32" r="4" />
               </svg>
-              <h3>Vehicular</h3>
+              <h3>Vehículos</h3>
               <p>
                 Cuántos vehículos pasaron y cómo cruzaron las personas la calle.
                 No se dibuja en esta visualización.
@@ -809,18 +810,33 @@
                 espera.</small
               >
             </article>
-            <article class="pc wide" style="--c: var(--az)">
+            <article class="pc wide its" style="--c: var(--az)">
               <em>6</em>
-              <svg viewBox="0 0 120 70" aria-hidden="true">
-                <rect x="8" y="14" width="30" height="42" rx="4" />
-                <rect x="46" y="14" width="30" height="42" rx="4" />
-                <path d="M86 22l-8 13 8 13M104 22l8 13-8 13" />
-              </svg>
               <h3>Muchas iteraciones</h3>
               <span
-                >Para llegar a lo que está hecho se hicieron muchas pruebas e
-                iteraciones.</span
+                >Antes de llegar a esta versión hubo cuatro iteraciones,
+                registradas en la wiki del proyecto.</span
               >
+              <ol>
+                <li>
+                  <b>1</b>Las tres esquinas en un mismo plano: se perdieron
+                  datos y legibilidad.
+                </li>
+                <li>
+                  <b>2</b>La visualización aislada y más grande: se vieron con
+                  claridad las esperas y los latidos de micro.
+                </li>
+                <li>
+                  <b>3</b>Del sistema de diseño y la maqueta a una página en
+                  HTML, CSS y JavaScript, con seis diapositivas, filtros y
+                  Acerca.
+                </li>
+                <li>
+                  <b>4</b>Ajustes por sección: se probaron y retiraron barras de
+                  datos, la portada y la pregunta pasaron a ser interactivas y
+                  en movimiento, y se rediseñaron los filtros y el Acerca.
+                </li>
+              </ol>
             </article>
           </div>
           <div class="rc w">
@@ -911,358 +927,369 @@
         style="--c: var(--e3)"
       >
         <div class="w">
-          <header class="sh">
-            <b>07</b>
-            <h2>Qué muestran los datos</h2>
-          </header>
-          <h3 class="cy" data-r style="--c: var(--e1)">Valparaíso</h3>
-          <div class="g">
-            <p class="c7" data-r>
-              Son las tres esquinas donde se registró la espera de micros. Cada
-              salida dura diez minutos, y cada número es el promedio de todas
-              las salidas de esa esquina:
-            </p>
+          <div class="pnl">
+            <header class="sh">
+              <b>07</b>
+              <h2>Qué muestran los datos</h2>
+            </header>
+            <h3 class="cy" data-r style="--c: var(--e1)">Valparaíso</h3>
+            <div class="g">
+              <p class="c7" data-r>
+                Son las tres esquinas donde se registró la espera de micros.
+                Cada salida dura diez minutos, y cada número es el promedio de
+                todas las salidas de esa esquina:
+              </p>
+            </div>
+            <div class="dcs">
+              <article class="dc" data-r style="--c: var(--e1)">
+                <h3>E1</h3>
+                <dl>
+                  <div>
+                    <dt><span class="cn" data-to="27">27</span></dt>
+                    <dd>peatones por minuto, en promedio</dd>
+                    <span class="mk pe" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                      ><u style="--i: 14"></u><u style="--i: 15"></u
+                      ><u style="--i: 16"></u><u style="--i: 17"></u
+                      ><u style="--i: 18"></u><u style="--i: 19"></u
+                      ><u style="--i: 20"></u><u style="--i: 21"></u
+                      ><u style="--i: 22"></u><u style="--i: 23"></u
+                      ><u style="--i: 24"></u><u style="--i: 25"></u
+                      ><u style="--i: 26"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="3">3</span></dt>
+                    <dd>
+                      personas esperando la micro al final de cada minuto, en
+                      promedio
+                    </dd>
+                    <span class="mk wt" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="11">11</span></dt>
+                    <dd>micros en una salida de diez minutos, en promedio</dd>
+                    <span class="mk mc" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u
+                    ></span>
+                  </div>
+                </dl>
+              </article>
+              <article class="dc" data-r style="--c: var(--e3)">
+                <h3>E3</h3>
+                <dl>
+                  <div>
+                    <dt><span class="cn" data-to="22">22</span></dt>
+                    <dd>peatones por minuto, en promedio</dd>
+                    <span class="mk pe" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                      ><u style="--i: 14"></u><u style="--i: 15"></u
+                      ><u style="--i: 16"></u><u style="--i: 17"></u
+                      ><u style="--i: 18"></u><u style="--i: 19"></u
+                      ><u style="--i: 20"></u><u style="--i: 21"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="7">7</span></dt>
+                    <dd>
+                      personas esperando la micro al final de cada minuto, en
+                      promedio
+                    </dd>
+                    <span class="mk wt" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="18">18</span></dt>
+                    <dd>micros en una salida de diez minutos, en promedio</dd>
+                    <span class="mk mc" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                      ><u style="--i: 14"></u><u style="--i: 15"></u
+                      ><u style="--i: 16"></u><u style="--i: 17"></u
+                    ></span>
+                  </div>
+                </dl>
+              </article>
+              <article class="dc" data-r style="--c: var(--e4)">
+                <h3>E4</h3>
+                <dl>
+                  <div>
+                    <dt><span class="cn" data-to="20">20</span></dt>
+                    <dd>peatones por minuto, en promedio</dd>
+                    <span class="mk pe" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                      ><u style="--i: 14"></u><u style="--i: 15"></u
+                      ><u style="--i: 16"></u><u style="--i: 17"></u
+                      ><u style="--i: 18"></u><u style="--i: 19"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="6">6</span></dt>
+                    <dd>
+                      personas esperando la micro al final de cada minuto, en
+                      promedio
+                    </dd>
+                    <span class="mk wt" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="16">16</span></dt>
+                    <dd>micros en una salida de diez minutos, en promedio</dd>
+                    <span class="mk mc" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                      ><u style="--i: 14"></u><u style="--i: 15"></u
+                    ></span>
+                  </div>
+                </dl>
+              </article>
+            </div>
           </div>
-          <div class="dcs">
-            <article class="dc" data-r style="--c: var(--e1)">
-              <h3>E1</h3>
-              <dl>
-                <div>
-                  <dt><span class="cn" data-to="27">27</span></dt>
-                  <dd>peatones por minuto, en promedio</dd>
-                  <span class="mk pe" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                    ><u style="--i: 14"></u><u style="--i: 15"></u
-                    ><u style="--i: 16"></u><u style="--i: 17"></u
-                    ><u style="--i: 18"></u><u style="--i: 19"></u
-                    ><u style="--i: 20"></u><u style="--i: 21"></u
-                    ><u style="--i: 22"></u><u style="--i: 23"></u
-                    ><u style="--i: 24"></u><u style="--i: 25"></u
-                    ><u style="--i: 26"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="3">3</span></dt>
-                  <dd>
-                    personas esperando la micro al final de cada minuto, en
-                    promedio
-                  </dd>
-                  <span class="mk wt" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="11">11</span></dt>
-                  <dd>micros en una salida de diez minutos, en promedio</dd>
-                  <span class="mk mc" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u
-                  ></span>
-                </div>
-              </dl>
-            </article>
-            <article class="dc" data-r style="--c: var(--e3)">
-              <h3>E3</h3>
-              <dl>
-                <div>
-                  <dt><span class="cn" data-to="22">22</span></dt>
-                  <dd>peatones por minuto, en promedio</dd>
-                  <span class="mk pe" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                    ><u style="--i: 14"></u><u style="--i: 15"></u
-                    ><u style="--i: 16"></u><u style="--i: 17"></u
-                    ><u style="--i: 18"></u><u style="--i: 19"></u
-                    ><u style="--i: 20"></u><u style="--i: 21"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="7">7</span></dt>
-                  <dd>
-                    personas esperando la micro al final de cada minuto, en
-                    promedio
-                  </dd>
-                  <span class="mk wt" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="18">18</span></dt>
-                  <dd>micros en una salida de diez minutos, en promedio</dd>
-                  <span class="mk mc" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                    ><u style="--i: 14"></u><u style="--i: 15"></u
-                    ><u style="--i: 16"></u><u style="--i: 17"></u
-                  ></span>
-                </div>
-              </dl>
-            </article>
-            <article class="dc" data-r style="--c: var(--e4)">
-              <h3>E4</h3>
-              <dl>
-                <div>
-                  <dt><span class="cn" data-to="20">20</span></dt>
-                  <dd>peatones por minuto, en promedio</dd>
-                  <span class="mk pe" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                    ><u style="--i: 14"></u><u style="--i: 15"></u
-                    ><u style="--i: 16"></u><u style="--i: 17"></u
-                    ><u style="--i: 18"></u><u style="--i: 19"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="6">6</span></dt>
-                  <dd>
-                    personas esperando la micro al final de cada minuto, en
-                    promedio
-                  </dd>
-                  <span class="mk wt" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="16">16</span></dt>
-                  <dd>micros en una salida de diez minutos, en promedio</dd>
-                  <span class="mk mc" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                    ><u style="--i: 14"></u><u style="--i: 15"></u
-                  ></span>
-                </div>
-              </dl>
-            </article>
+          <div class="pnl">
+            <div class="g rd2">
+              <p class="c6" data-r>
+                E1 es la esquina por donde más gente camina y también la que
+                menos espera acumula. E3 y E4 tienen menos peatones, pero pasan
+                más micros y se junta más gente esperando. En E3 hubo 10
+                minutos, de 100 observados, con diez o más personas esperando;
+                en E4 hubo 9 y en E1 ninguno. El máximo fue de 19 personas
+                esperando, en una salida de E3.
+              </p>
+              <p class="c6" data-r>
+                Las personas encuestadas en Valparaíso nombraron como
+                principales dificultades el tránsito de vehículos, la falta de
+                señalización y las personas en las veredas.
+              </p>
+            </div>
           </div>
-          <div class="g rd2">
-            <p class="c6" data-r>
-              E1 es la esquina por donde más gente camina y también la que menos
-              espera acumula. E3 y E4 tienen menos peatones, pero pasan más
-              micros y se junta más gente esperando. En E3 hubo 10 minutos, de
-              100 observados, con diez o más personas esperando; en E4 hubo 9 y
-              en E1 ninguno. El máximo fue de 19 personas esperando, en una
-              salida de E3.
-            </p>
-            <p class="c6" data-r>
-              Las personas encuestadas en Valparaíso nombraron como principales
-              dificultades el tránsito de vehículos, la falta de señalización y
-              las personas en las veredas.
-            </p>
+          <div class="pnl">
+            <h3 class="cy" data-r style="--c: var(--ye)">Buenos Aires</h3>
+            <div class="g">
+              <p class="c7" data-r>
+                Estos son los promedios de las tres esquinas que muestra la
+                visualización, calculados igual que en Valparaíso. Los peatones
+                se contaron en tres salidas y el transporte en dos, porque en la
+                primera no se registró.
+              </p>
+            </div>
+            <div class="dcs">
+              <article class="dc" data-r style="--c: var(--ye)">
+                <h3>E2</h3>
+                <dl>
+                  <div>
+                    <dt><span class="cn" data-to="11">11</span></dt>
+                    <dd>peatones por minuto, en promedio</dd>
+                    <span class="mk pe" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="3">3</span></dt>
+                    <dd>
+                      personas esperando la micro al final de cada minuto, en
+                      promedio
+                    </dd>
+                    <span class="mk wt" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="8">8</span></dt>
+                    <dd>micros en una salida de diez minutos, en promedio</dd>
+                    <span class="mk mc" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                    ></span>
+                  </div>
+                </dl>
+              </article>
+              <article class="dc lt" data-r style="--c: var(--az)">
+                <h3>E3</h3>
+                <dl>
+                  <div>
+                    <dt><span class="cn" data-to="32">32</span></dt>
+                    <dd>peatones por minuto, en promedio</dd>
+                    <span class="mk pe" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                      ><u style="--i: 14"></u><u style="--i: 15"></u
+                      ><u style="--i: 16"></u><u style="--i: 17"></u
+                      ><u style="--i: 18"></u><u style="--i: 19"></u
+                      ><u style="--i: 20"></u><u style="--i: 21"></u
+                      ><u style="--i: 22"></u><u style="--i: 23"></u
+                      ><u style="--i: 24"></u><u style="--i: 25"></u
+                      ><u style="--i: 26"></u><u style="--i: 27"></u
+                      ><u style="--i: 28"></u><u style="--i: 29"></u
+                      ><u style="--i: 30"></u><u style="--i: 31"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="7">7</span></dt>
+                    <dd>
+                      personas esperando la micro al final de cada minuto, en
+                      promedio
+                    </dd>
+                    <span class="mk wt" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="18">18</span></dt>
+                    <dd>micros en una salida de diez minutos, en promedio</dd>
+                    <span class="mk mc" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                      ><u style="--i: 14"></u><u style="--i: 15"></u
+                      ><u style="--i: 16"></u><u style="--i: 17"></u
+                    ></span>
+                  </div>
+                </dl>
+              </article>
+              <article class="dc lt" data-r style="--c: var(--ro)">
+                <h3>E4</h3>
+                <dl>
+                  <div>
+                    <dt><span class="cn" data-to="13">13</span></dt>
+                    <dd>peatones por minuto, en promedio</dd>
+                    <span class="mk pe" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="6">6</span></dt>
+                    <dd>
+                      personas esperando la micro al final de cada minuto, en
+                      promedio
+                    </dd>
+                    <span class="mk wt" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                    ></span>
+                  </div>
+                  <div>
+                    <dt><span class="cn" data-to="14">14</span></dt>
+                    <dd>micros en una salida de diez minutos, en promedio</dd>
+                    <span class="mk mc" aria-hidden="true"
+                      ><u style="--i: 0"></u><u style="--i: 1"></u
+                      ><u style="--i: 2"></u><u style="--i: 3"></u
+                      ><u style="--i: 4"></u><u style="--i: 5"></u
+                      ><u style="--i: 6"></u><u style="--i: 7"></u
+                      ><u style="--i: 8"></u><u style="--i: 9"></u
+                      ><u style="--i: 10"></u><u style="--i: 11"></u
+                      ><u style="--i: 12"></u><u style="--i: 13"></u
+                    ></span>
+                  </div>
+                </dl>
+              </article>
+            </div>
           </div>
-          <h3 class="cy" data-r style="--c: var(--ye)">Buenos Aires</h3>
-          <div class="g">
-            <p class="c7" data-r>
-              Estos son los promedios de las tres esquinas que muestra la
-              visualización, calculados igual que en Valparaíso. Los peatones se
-              contaron en tres salidas y el transporte en dos, porque en la
-              primera no se registró.
-            </p>
+          <div class="pnl">
+            <div class="g rd2">
+              <p class="c7" data-r>
+                E3 es la esquina con más peatones, más micros y más gente
+                esperando: aquí las tres cosas crecen juntas. E4 se parece a las
+                esquinas de Valparaíso donde se espera mucho: tiene pocos
+                peatones y aun así hay seis personas esperando. E2 tiene poco de
+                todo.
+              </p>
+            </div>
           </div>
-          <div class="dcs">
-            <article class="dc" data-r style="--c: var(--ye)">
-              <h3>E2</h3>
-              <dl>
-                <div>
-                  <dt><span class="cn" data-to="11">11</span></dt>
-                  <dd>peatones por minuto, en promedio</dd>
-                  <span class="mk pe" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="3">3</span></dt>
-                  <dd>
-                    personas esperando la micro al final de cada minuto, en
-                    promedio
-                  </dd>
-                  <span class="mk wt" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="8">8</span></dt>
-                  <dd>micros en una salida de diez minutos, en promedio</dd>
-                  <span class="mk mc" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                  ></span>
-                </div>
-              </dl>
-            </article>
-            <article class="dc lt" data-r style="--c: var(--az)">
-              <h3>E3</h3>
-              <dl>
-                <div>
-                  <dt><span class="cn" data-to="32">32</span></dt>
-                  <dd>peatones por minuto, en promedio</dd>
-                  <span class="mk pe" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                    ><u style="--i: 14"></u><u style="--i: 15"></u
-                    ><u style="--i: 16"></u><u style="--i: 17"></u
-                    ><u style="--i: 18"></u><u style="--i: 19"></u
-                    ><u style="--i: 20"></u><u style="--i: 21"></u
-                    ><u style="--i: 22"></u><u style="--i: 23"></u
-                    ><u style="--i: 24"></u><u style="--i: 25"></u
-                    ><u style="--i: 26"></u><u style="--i: 27"></u
-                    ><u style="--i: 28"></u><u style="--i: 29"></u
-                    ><u style="--i: 30"></u><u style="--i: 31"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="7">7</span></dt>
-                  <dd>
-                    personas esperando la micro al final de cada minuto, en
-                    promedio
-                  </dd>
-                  <span class="mk wt" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="18">18</span></dt>
-                  <dd>micros en una salida de diez minutos, en promedio</dd>
-                  <span class="mk mc" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                    ><u style="--i: 14"></u><u style="--i: 15"></u
-                    ><u style="--i: 16"></u><u style="--i: 17"></u
-                  ></span>
-                </div>
-              </dl>
-            </article>
-            <article class="dc lt" data-r style="--c: var(--ro)">
-              <h3>E4</h3>
-              <dl>
-                <div>
-                  <dt><span class="cn" data-to="13">13</span></dt>
-                  <dd>peatones por minuto, en promedio</dd>
-                  <span class="mk pe" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="6">6</span></dt>
-                  <dd>
-                    personas esperando la micro al final de cada minuto, en
-                    promedio
-                  </dd>
-                  <span class="mk wt" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                  ></span>
-                </div>
-                <div>
-                  <dt><span class="cn" data-to="14">14</span></dt>
-                  <dd>micros en una salida de diez minutos, en promedio</dd>
-                  <span class="mk mc" aria-hidden="true"
-                    ><u style="--i: 0"></u><u style="--i: 1"></u
-                    ><u style="--i: 2"></u><u style="--i: 3"></u
-                    ><u style="--i: 4"></u><u style="--i: 5"></u
-                    ><u style="--i: 6"></u><u style="--i: 7"></u
-                    ><u style="--i: 8"></u><u style="--i: 9"></u
-                    ><u style="--i: 10"></u><u style="--i: 11"></u
-                    ><u style="--i: 12"></u><u style="--i: 13"></u
-                  ></span>
-                </div>
-              </dl>
-            </article>
-          </div>
-          <div class="g rd2">
-            <p class="c7" data-r>
-              E3 es la esquina con más peatones, más micros y más gente
-              esperando: aquí las tres cosas crecen juntas. E4 se parece a las
-              esquinas de Valparaíso donde se espera mucho: tiene pocos peatones
-              y aun así hay seis personas esperando. E2 tiene poco de todo.
+          <div class="pnl">
+            <p class="qq" data-r>
+              Los peatones y el ritmo del transporte tensionan las esquinas de
+              forma distinta.
             </p>
-          </div>
-          <p class="qq" data-r>
-            Los peatones y el ritmo del transporte tensionan las esquinas de
-            forma distinta.
-          </p>
-          <div class="g rd2">
-            <p class="c6" data-r>
-              Al comparar las seis esquinas, la espera sigue a las micros y no a
-              los peatones. En Valparaíso, E1 tiene más peatones que E4 (27
-              contra 20 por minuto), pero menos gente esperando (3 contra 6) y
-              menos micros (11 contra 16 cada diez minutos). En Buenos Aires, E4
-              tiene 13 peatones por minuto y aun así 6 personas esperando, lo
-              mismo que E4 de Valparaíso con 20 peatones, y sus micros son
-              parecidas: 14 contra 16. Que pasen más peatones no hace que haya
-              más espera. Lo que cambia la espera es cuántas micros pasan.
-            </p>
-            <p class="c6 cv" data-r>
-              Es una lectura y no una prueba. Son pocas esquinas, las
-              observaciones se hicieron en momentos distintos y en Buenos Aires
-              hay menos registros por la cantidad de días. La visualización pone
-              peatones, esperas y micros lado a lado para que cada persona
-              compare y saque su propia conclusión sobre qué tensiona más una
-              esquina.
-            </p>
+            <div class="g rd2">
+              <p class="c6" data-r>
+                Al comparar las seis esquinas, la espera sigue a las micros y no
+                a los peatones. En Valparaíso, E1 tiene más peatones que E4 (27
+                contra 20 por minuto), pero menos gente esperando (3 contra 6) y
+                menos micros (11 contra 16 cada diez minutos). En Buenos Aires,
+                E4 tiene 13 peatones por minuto y aun así 6 personas esperando,
+                lo mismo que E4 de Valparaíso con 20 peatones, y sus micros son
+                parecidas: 14 contra 16. Que pasen más peatones no hace que haya
+                más espera. Lo que cambia la espera es cuántas micros pasan.
+              </p>
+              <p class="c6 cv" data-r>
+                Es una lectura y no una prueba. Son pocas esquinas, las
+                observaciones se hicieron en momentos distintos y en Buenos
+                Aires hay menos registros por la cantidad de días. La
+                visualización pone peatones, esperas y micros lado a lado para
+                que cada persona compare y saque su propia conclusión sobre qué
+                tensiona más una esquina.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -1275,15 +1302,18 @@
           </header>
           <div class="lim g">
             <p class="c7" data-r>
-              <em>1</em>Las observaciones de cada tema se hicieron en fechas
-              distintas. Por eso se comparan patrones y no momentos: se compara
-              cuánta gente espera en una esquina con cuántas micros pasan en
-              ella, pero no lo que ocurrió en el mismo minuto, porque los
-              peatones y el transporte se registraron en días y horas distintos.
+              <em>1</em>Los peatones y el transporte no se registraron al mismo
+              tiempo: en Valparaíso salieron en fechas distintas y en Buenos
+              Aires el mismo día, pero a otra hora. Por eso se comparan patrones
+              y no momentos: se compara cuánta gente espera en una esquina con
+              cuántas micros pasan en ella, pero no lo que ocurrió en el mismo
+              minuto.
             </p>
             <p class="c5" data-r>
               <em>2</em>Los datos de Buenos Aires tienen tres salidas por
-              esquina y en la primera no se registró transporte.
+              esquina y en la primera no se registró transporte. Un bloque extra
+              de peatones del 20 de noviembre, que anotó solo el total, no se
+              incluyó.
             </p>
             <p class="c4" data-r>
               <em>3</em>Cada salida dura diez minutos. Muestra un momento breve
@@ -1352,11 +1382,21 @@
             >
             <a
               data-r
-              href="data/tabla-chile.csv"
-              download
+              href="https://docs.google.com/spreadsheets/d/1n7-hUAfvt0fFgZ0FfcwrwvL_oTTB6X4b0zRwd9_SMHk/edit?usp=share_link"
+              target="_blank"
+              rel="noopener"
               style="--c: var(--e4)"
               ><em>04</em><b>Tabla de sistematización de Valparaíso</b
-              ><span>CSV ↓</span></a
+              ><span>Google Sheets ↗</span></a
+            >
+            <a
+              data-r
+              href="https://docs.google.com/spreadsheets/d/19nwtKSVhcM_sy8q3GsAqZuOYnvrZTa2VvDfdTizZMqQ/edit?usp=share_link"
+              target="_blank"
+              rel="noopener"
+              style="--c: var(--ro)"
+              ><em>05</em><b>Tabla de sistematización de Buenos Aires</b
+              ><span>Google Sheets ↗</span></a
             >
           </div>
         </div>
@@ -1373,48 +1413,46 @@
             <b>10</b>
             <h2>Equipo y créditos</h2>
           </header>
-          <div class="g">
-            <div class="c7">
-              <p class="tm" data-r>Grupo 4:</p>
-              <ul class="team">
-                <li data-r>Muriel Sánchez,</li>
-                <li data-r>Paula Rosenthal La Fuente,</li>
-                <li data-r>Denisse Navarro,</li>
-                <li data-r>Paz Vega Soto,</li>
-                <li data-r>Gerardo Acevedo y Pedro Beltrán.</li>
-              </ul>
-            </div>
-            <div class="c5 cr">
-              <p data-r>
-                Visualización individual, diseño y código: Muriel Sánchez.
-              </p>
-              <p data-r>Profesoras: Katherine Exss y Javiera Ruiz.</p>
-              <p data-r>
-                Taller de Diseño de Servicios, Diseño, Escuela de Arquitectura y
-                Diseño, PUCV.
-              </p>
-            </div>
+          <p class="tm" data-r>Grupo 4</p>
+          <ul class="mbs">
+            <li data-r style="--c: var(--e1)">Muriel Sánchez</li>
+            <li data-r style="--c: var(--e3)">Paula Rosenthal</li>
+            <li data-r style="--c: var(--e4)">Denisse Navarro</li>
+            <li data-r style="--c: var(--ro)">Paz Vega Soto</li>
+            <li data-r style="--c: var(--az)">Gerardo Acevedo</li>
+            <li data-r style="--c: var(--tz)">Pedro Beltrán</li>
+          </ul>
+          <div class="cr3">
+            <p data-r>
+              <em>Autoría</em>Visualización individual, diseño y código: Muriel
+              Sánchez.
+            </p>
+            <p data-r><em>Profesoras</em>Katherine Exss y Javiera Ruiz.</p>
+            <p data-r>
+              <em>Taller</em>Diseño de Servicios, Diseño, Escuela de
+              Arquitectura y Diseño, PUCV.
+            </p>
           </div>
           <div class="lk dkl">
             <a
               data-r
               href="https://wiki.ead.pucv.cl/Proyecto_de_Visualizaci%C3%B3n_-_Grupo_4"
               style="--c: var(--e1)"
-              ><b>Wiki del proyecto del grupo</b
-              ><span>wiki.ead.pucv.cl ↗</span></a
+              ><b>Wiki del proyecto grupal</b><span>wiki.ead.pucv.cl ↗</span></a
             >
             <a
               data-r
               href="https://pedropablob.github.io/visualizando-los-flujos/"
               style="--c: var(--e3)"
-              ><b>Página del grupo: Visualizando los flujos</b
+              ><b>Grupo 4: Visualizando los flujos</b
               ><span>pedropablob.github.io ↗</span></a
             >
             <a
               data-r
               href="https://wiki.ead.pucv.cl/Visualizaci%C3%B3n_de_Datos_Interactiva_TDS_2026_-_Muriel_Sanchez"
               style="--c: var(--ye)"
-              ><b>Wiki de mi visualización</b><span>wiki.ead.pucv.cl ↗</span></a
+              ><b>Wiki del proyecto personal</b
+              ><span>wiki.ead.pucv.cl ↗</span></a
             >
           </div>
           <a class="cta" href="index.html" data-r

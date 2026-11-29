@@ -44,8 +44,8 @@ const STREET = {
   E3: "calle Cochrane",
   E4: "calle Cochrane",
   A2: "Av. Rivadavia",
-  A3: "Av. Rivadavia",
-  A4: "Av. Hipólito Yrigoyen",
+  A3: "Defensa",
+  A4: "Av. Rivadavia",
 };
 
 const label = (id) => (id[0] === "A" ? "E" + id[1] : id);
