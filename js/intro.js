@@ -16,38 +16,39 @@
   };
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  const ease = (value) => 1 - Math.pow(1 - value, 3);
+  const ease = (value) =>
+    value < 0.5 ? 4 * value ** 3 : 1 - Math.pow(-2 * value + 2, 3) / 2;
 
   const heroScenes = [
     {
       bg: COLORS.yellow,
       ink: COLORS.ink,
       duration: 2.6,
-      enter: { type: "circle", length: 0.9 },
+      enter: { type: "circle", length: 1.1 },
     },
     {
       bg: COLORS.pink,
       ink: COLORS.ink,
       duration: 2.6,
-      enter: { type: "diamond", length: 0.8 },
+      enter: { type: "diamond", length: 1 },
     },
     {
       bg: COLORS.red,
       ink: COLORS.white,
       duration: 2.8,
-      enter: { type: "slide", length: 0.6 },
+      enter: { type: "slide", length: 0.9 },
     },
     {
       bg: COLORS.blue,
       ink: COLORS.ink,
       duration: 3,
-      enter: { type: "circle", length: 0.8, origin: [0, 1] },
+      enter: { type: "circle", length: 1, origin: [0, 1] },
     },
     {
       bg: COLORS.navy,
       ink: COLORS.white,
       duration: 7,
-      enter: { type: "stripes", length: 0.9 },
+      enter: { type: "stripes", length: 1.1 },
     },
   ];
 
@@ -95,7 +96,7 @@
       reel.shown = index;
       section.dataset.s = index;
       section.style.setProperty("--ink", scenes[index].ink);
-      sceneNodes.forEach((scene) => scene.classList.remove("on"));
+      sceneNodes.forEach((scene) => scene.classList.remove("on", "out"));
       void section.offsetWidth;
       sceneNodes[index].classList.add("on");
       section
@@ -193,6 +194,9 @@
           if (request.to !== reel.index) {
             const enter = scenes[request.to].enter;
             const origin = enter.origin || [0.5, 0.5];
+            section
+              .querySelectorAll(".scene.on")
+              .forEach((scene) => scene.classList.add("out"));
             reel.wipe = {
               to: request.to,
               type: enter.type,
@@ -210,7 +214,7 @@
         const wipe = reel.wipe;
         const progress = clamp((now - wipe.start) / wipe.length, 0, 1);
         drawWipe(wipe, progress);
-        if (progress > (wipe.type === "slide" ? 0.4 : 0.5) && !wipe.flipped) {
+        if (progress > (wipe.type === "slide" ? 0.5 : 0.58) && !wipe.flipped) {
           wipe.flipped = true;
           apply(wipe.to);
         }
@@ -318,7 +322,7 @@
         child.replaceWith(fragment);
       } else if (child.classList.contains("k")) {
         wrapWords(child);
-        child.style.setProperty("--d", count * 0.24 + 0.15 + "s");
+        child.style.setProperty("--d", count * 0.12 + 0.3 + "s");
       }
     });
   }
@@ -327,12 +331,12 @@
   new IntersectionObserver(
     ([entry]) => {
       const ratio = entry.intersectionRatio;
-      if (ratio >= 0.9) questionReel.visible = true;
+      if (ratio >= 0.6) questionReel.visible = true;
       else if (ratio < 0.1) questionReel.visible = false;
       else return;
       questionSection.classList.toggle("on", questionReel.visible);
       refreshTop();
     },
-    { threshold: [0, 0.1, 0.9, 1] },
+    { threshold: [0, 0.1, 0.6, 1] },
   ).observe(questionSection);
 })();
